@@ -18,9 +18,10 @@ flowchart TD
     B --> C[Push to Harbor]
     C --> D[Deploy to dev via Rundeck]
 
-    E[push to main branch] -->|staging.yml| F[Build image :staging]
-    F --> G[Push to Harbor]
-    G --> H[Deploy to staging via Rundeck]
+    E[push to main branch] -->|staging.yml| F[Build & push image :short_sha]
+    F --> G[Test image :short_sha]
+    G --> R[Tag image :staging]
+    R --> H[Deploy to staging via Rundeck]
 
     I[push a git tag] -->|prod.yml| J{quick release?\ntag ends with -quick}
     J -- No --> K[Schedule deploy\nnext day at 3:00 AM]
@@ -122,39 +123,29 @@ sequenceDiagram
 
 ## staging.yml — Publish and deploy staging image
 
-**Trigger:** push to the `main` branch (tags excluded). No `workflow_dispatch`.
+**Trigger:** push to the `main` branch (tags excluded), or manual via `workflow_dispatch`.
 
 **Skip condition:** same as `dev.yml` — zest.releaser commits are ignored.
 
-**Jobs:**
-
-```mermaid
-sequenceDiagram
-    participant GH as GitHub
-    participant Harbor
-    participant Mattermost
-    participant Rundeck
-
-    GH->>Harbor: Build & push :staging and :staging-{run_number}
-    Harbor-->>Mattermost: Notify build result
-    GH->>Rundeck: Trigger deploy job (RUNDECK_DEPLOY_STAGING_JOB_ID)
-    Rundeck-->>Mattermost: Notify deploy result
-```
+Builds the image once and pushes it as `:{short_sha}`. `tests.yml` tests that image without building it again; only if the tests pass does `promote` add the `:staging` tags, so a failing image is never tagged nor deployed, and `prod.yml` never promotes it. Then Rundeck deploys it to staging.
 
 | Step | Action used |
 |------|-------------|
-| Build & push image | `IMIO/gha/build-push-notify@v6` |
+| Build & push image | `IMIO/gha/build-push-notify@v7` |
+| Test image | `tests.yml` |
+| Image and filesystem scans | `IMIO/gha/trivy-scan-notify@v7` |
+| Tag image | `IMIO/gha/tag-notify@v8` |
 | Deploy via Rundeck | `IMIO/gha/rundeck-notify@v6` |
 
 **Image tags produced:**
-- `:staging`
-- `:staging-{run_number}`
+- `:{short_sha}` (build)
+- `:staging` and `:staging-{run_number}` (once the tests pass)
 
 ---
 
 ## tests.yml — Test the image
 
-**Trigger:** pull request, manual via `workflow_dispatch`, or called by another workflow (`workflow_call`), which can pass `image_name`/`image_tag` so a pushed image is tested instead of being built again. It does not gate `dev.yml` and `staging.yml` yet: their `build-push` should push the image under a temporary tag, have this job test it, and only then tag it `:dev` or `:staging`, so a failing image is never deployed (see the [migration guide](../../docs/plone62-migration.md#since-plone62-was-merged-into-main)).
+**Trigger:** pull request, manual via `workflow_dispatch`, or called by `staging.yml` (`workflow_call`), which passes `image_name`/`image_tag` so the pushed image is tested instead of being built again. It does not gate `dev.yml` yet: the `dev` branch is still on Plone 6.1, which these tests have never run on. Once `dev` is on Plone 6.2, `dev.yml` can follow `staging.yml`, so a failing image never gets the `:dev` tag.
 
 It calls the reusable workflow `IMIO/gha-workflows/.github/workflows/plone-image-test.yml`, which builds the image from `tests/docker-compose.test.yml`, boots it with Postgres and memcached, and runs the generic checks of `IMIO/gha/plone-image-test-notify` plus `tests/test_news.py`. There is no Solr: imio.news.policy installs collective.solr but leaves it inactive. Locally: `make test`.
 
