@@ -5,48 +5,50 @@ was done on the `plone62` branch, which
 [#8](https://github.com/IMIO/buildout.news/pull/8) squash-merged into `main`
 on 2026-11-23 (`59f6bbb`). Since then, a push to `main` deploys the Plone 6.2
 image to staging. Most of the work is shared with SmartWeb: this buildout extends
-the `plone62` pins and sources of buildout.smartweb, and the packages leave
+the pins and sources of buildout.smartweb's `main`, and the packages leave
 old-style namespace packages (PEP 420) the way the
-[SmartWeb migration guide](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-migration.md)
+[SmartWeb migration guide](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-migration.md)
 describes. This page covers only what is specific to News: the packages it
 checks out, what changed in this repository, and what's left before the
 Plone 6.2 stack goes to production.
 
-Last updated: 2026-11-25.
+Last updated: 2026-12-01.
 
 ## Status
 
-**16 packages**: **12 done** (released, pinned, the image installs the
-release) · **1 merged**, not released · **3 branches pushed**, no PR yet
+**16 packages**: **14 done** (released, pinned, the image installs the
+release) · **1 released and pinned**, but the image checks out its `main` to
+test unreleased changes on staging (imio.news.core) · **1 branch pushed**, no
+PR yet (imio.helpers)
 
 ✅ done · ⬜ to do · ➖ not applicable · 🚧 its pinned release calls
 `pkg_resources` and fails on Plone 6.2.3
 
 | Package | Checked out by | Branch | PR | Merged | Released | Pinned |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [imio.omnia.core](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imioomniacore) | prod | `plone62` | ⬜ | ⬜ | ⬜ | ⬜ |
-| [imio.omnia.tinymce](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imioomniatinymce) | prod | `plone62` | ⬜ | ⬜ | ⬜ | ⬜ |
-| [imio.helpers](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imiohelpers) 🚧 | dev, prod | `plone62` | ⬜ | ⬜ | ⬜ | ⬜ |
-| [imio.pyutils](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imiopyutils) | dev, prod | `master` | [#4](https://github.com/IMIO/imio.pyutils/pull/4) | ✅ | ⬜ | ⬜ |
-| [collective.autopublishing](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectiveautopublishing) | ➖ | ➖ | [#12](https://github.com/collective/collective.autopublishing/pull/12) | ✅ | 2.0.0 | ✅ |
-| [collective.behavior.talcondition](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectivebehaviortalcondition) | ➖ | ➖ | [#17](https://github.com/collective/collective.behavior.talcondition/pull/17) | ✅ | 2.0.0 | ✅ |
-| [collective.fingerpointing](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectivefingerpointing) | ➖ | ➖ | [#110](https://github.com/collective/collective.fingerpointing/pull/110) | ✅ | 2.0.0 | ✅ |
-| [collective.messagesviewlet](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectivemessagesviewlet) | ➖ | ➖ | [#24](https://github.com/collective/collective.messagesviewlet/pull/24) | ✅ | 2.0.0 | ✅ |
-| [collective.privacy](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectiveprivacy) | ➖ | ➖ | [#22](https://github.com/collective/collective.privacy/pull/22) | ✅ | 2.0.0 | ✅ |
-| [collective.timedevents](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectivetimedevents) | ➖ | ➖ | [#13](https://github.com/collective/collective.timedevents/pull/13) | ✅ | 2.0.0 | ✅ |
-| [collective.upgrade](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectiveupgrade) | ➖ | ➖ | [#20](https://github.com/collective/collective.upgrade/pull/20) | ✅ | 3.0.0 | ✅ |
-| [imio.gdpr](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imiogdpr) | ➖ | ➖ | [#5](https://github.com/IMIO/imio.gdpr/pull/5) | ✅ | 2.0.0 | ✅ |
-| [imio.news.core](#imionewscore-and-imionewspolicy) | dev | `main` | [#15](https://github.com/IMIO/imio.news.core/pull/15) | ✅ | 2.0.0 | ✅ |
+| [imio.omnia.core](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imioomniacore) | ➖ | ➖ | [#7](https://github.com/IMIO/imio.omnia.core/pull/7) | ✅ | 2.0 | ✅ |
+| [imio.omnia.tinymce](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imioomniatinymce) | ➖ | ➖ | [#4](https://github.com/IMIO/imio.omnia.tinymce/pull/4) | ✅ | 2.0 | ✅ |
+| [imio.helpers](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imiohelpers) 🚧 | dev, prod | `plone62` | ⬜ | ⬜ | ⬜ | ⬜ |
+| [imio.pyutils](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imiopyutils) | dev | `master` | [#4](https://github.com/IMIO/imio.pyutils/pull/4) | ✅ | 1.3.0 | ✅ |
+| [collective.autopublishing](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectiveautopublishing) | ➖ | ➖ | [#12](https://github.com/collective/collective.autopublishing/pull/12) | ✅ | 2.0.0 | ✅ |
+| [collective.behavior.talcondition](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectivebehaviortalcondition) | ➖ | ➖ | [#17](https://github.com/collective/collective.behavior.talcondition/pull/17) | ✅ | 2.0.0 | ✅ |
+| [collective.fingerpointing](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectivefingerpointing) | ➖ | ➖ | [#110](https://github.com/collective/collective.fingerpointing/pull/110) | ✅ | 2.0.0 | ✅ |
+| [collective.messagesviewlet](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectivemessagesviewlet) | ➖ | ➖ | [#24](https://github.com/collective/collective.messagesviewlet/pull/24) | ✅ | 2.0.0 | ✅ |
+| [collective.privacy](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectiveprivacy) | ➖ | ➖ | [#22](https://github.com/collective/collective.privacy/pull/22) | ✅ | 2.0.0 | ✅ |
+| [collective.timedevents](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectivetimedevents) | ➖ | ➖ | [#13](https://github.com/collective/collective.timedevents/pull/13) | ✅ | 2.0.0 | ✅ |
+| [collective.upgrade](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectiveupgrade) | ➖ | ➖ | [#20](https://github.com/collective/collective.upgrade/pull/20) | ✅ | 3.0.0 | ✅ |
+| [imio.gdpr](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imiogdpr) | ➖ | ➖ | [#5](https://github.com/IMIO/imio.gdpr/pull/5) | ✅ | 2.0.0 | ✅ |
+| [imio.news.core](#imionewscore-and-imionewspolicy) | dev, prod | `main` | [#15](https://github.com/IMIO/imio.news.core/pull/15) | ✅ | 2.0.0 | ✅ |
 | [imio.news.policy](#imionewscore-and-imionewspolicy) | dev | `main` | [#12](https://github.com/IMIO/imio.news.policy/pull/12) | ✅ | 2.0.0 | ✅ |
-| [imio.smartweb.common](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imiosmartwebcommon-core-locales-policy) | dev | `main` | [#37](https://github.com/IMIO/imio.smartweb.common/pull/37) | ✅ | 2.0.0 | ✅ |
-| [imio.smartweb.locales](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#imiosmartwebcommon-core-locales-policy) | ➖ | ➖ | [#4](https://github.com/IMIO/imio.smartweb.locales/pull/4) | ✅ | 2.0.0 | ✅ |
+| [imio.smartweb.common](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imiosmartwebcommon-core-locales-policy) | dev | `main` | [#37](https://github.com/IMIO/imio.smartweb.common/pull/37) | ✅ | 2.0.0 | ✅ |
+| [imio.smartweb.locales](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#imiosmartwebcommon-core-locales-policy) | ➖ | ➖ | [#4](https://github.com/IMIO/imio.smartweb.locales/pull/4) | ✅ | 2.0.0 | ✅ |
 
 Columns:
 
 - **Checked out by**: the `auto-checkout` of `dev.cfg` (dev) and `prod.cfg`
   (prod, so the Docker image). A package checked out by prod only runs as a
   release on a dev instance, and one checked out by dev only
-  (imio.news.core, imio.news.policy, imio.smartweb.common) runs as its
+  (imio.news.policy, imio.smartweb.common, imio.pyutils) runs as its
   pinned release in the image. ➖: no
   longer checked out, the pinned release is used.
 - **Branch**: the branch mr.developer checks out. It comes from this
@@ -72,7 +74,7 @@ News packages, [described below](#imionewscore-and-imionewspolicy).
   release.
 
 The PRs of the shared packages are tracked in the
-[SmartWeb guide](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-migration.md#open-pull-requests).
+[SmartWeb guide](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-migration.md#open-pull-requests).
 
 ### Clean up the checkouts
 
@@ -124,12 +126,22 @@ The PRs of the shared packages are tracked in the
   `auto-checkout` (2026-11-25). buildout.smartweb pins their native
   releases, collective.autopublishing 2.0.0 and collective.upgrade 3.0.0
   (Plone 6.2 only; 2.0.0, released from `plone61`, is for Plone 6.1).
-- [ ] `sources.cfg` has a pas.plugins.kimug line that no config checks out:
-  delete it. buildout.smartweb pins 2.0.0.
-- [ ] Make `dev.cfg` and `prod.cfg` check out the same packages. Today only
-  prod checks out imio.omnia.core and imio.omnia.tinymce, so a dev instance
-  doesn't run the code of the image. imio.news.core, imio.news.policy and
-  imio.smartweb.common, checked out by dev only, are intended.
+- [x] pas.plugins.kimug: its `sources.cfg` line, which no config checked
+  out, is deleted (2026-11-27, `295aa8e`). buildout.smartweb pins 2.0.0.
+- [x] imio.news.core: back in `prod.cfg` (2026-11-27, `d5207a8`), from
+  `main`, to test on staging what isn't released yet: `main` is 1 commit
+  ahead of 2.0.0 (WEB-4543). Drop it once 2.0.1 is released and pinned
+  ([Release](#release)).
+- [x] imio.omnia.core, imio.omnia.tinymce and imio.pyutils: dropped from
+  `prod.cfg` (2026-12-01). buildout.smartweb pins their native 2.0, 2.0 and
+  1.3.0, so the image installs the releases. `prod.cfg` checked
+  imio.omnia.core out from `plone62`, the branch named by the `sources.cfg`
+  of buildout.smartweb's `plone62`, which `base.cfg` still extended. That
+  branch was deleted once merged, so the staging image of `c6435f6` no
+  longer built. `dev.cfg` still checks out imio.pyutils.
+- [x] `prod.cfg` no longer checks out a package that `dev.cfg` doesn't
+  (2026-12-01): only imio.news.core and imio.helpers. imio.news.policy,
+  imio.smartweb.common and imio.pyutils are checked out by dev only.
 
 ### Release
 
@@ -137,12 +149,16 @@ When the Plone 6.2 stack goes to production. A PyPI release can't depend on a
 git branch, so the order matters:
 
 - [ ] The shared packages first, in the order of the
-  [SmartWeb guide](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-migration.md#release).
+  [SmartWeb guide](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-migration.md#release).
   imio.smartweb.common is done: 2.0.0 is released and pinned in
-  `versions.cfg`.
+  `versions.cfg`. So are imio.omnia.core 2.0, imio.omnia.tinymce 2.0 and
+  imio.pyutils 1.3.0, which buildout.smartweb pins. Left: imio.helpers.
 - [x] imio.news.core and imio.news.policy: 2.0.0 released and pinned in
   `versions.cfg` (they drop Plone 6.1). `dev.cfg` still checks them out,
   from `main`.
+- [ ] imio.news.core 2.0.1, with WEB-4543 (`main` is 1 commit ahead of
+  2.0.0): release it, pin it in `versions.cfg`, and drop it from
+  `prod.cfg`.
 
 ### Check by hand on a News site
 
@@ -150,7 +166,7 @@ git branch, so the order matters:
   profile installs it, doesn't turn it on), so the image tests search with
   the catalog. Where Solr is turned on, check search and indexing with
   collective.solr 11.0.0.dev0
-  ([details](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-packages.md#collectivesolr))
+  ([details](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-packages.md#collectivesolr))
   and the `news` core.
 - [ ] The faceted views of the news folders.
 - [ ] The news item add and edit forms: lead image cropping, topics and
@@ -162,20 +178,20 @@ git branch, so the order matters:
 
 ### Since `plone62` was merged into `main`
 
-- [ ] `base.cfg`: extend buildout.smartweb's `main` again, as soon as its own
-  `plone62` is merged ([#18](https://github.com/IMIO/buildout.smartweb/pull/18),
-  still open). `base.cfg` extends that branch by URL, so if it is deleted,
-  buildout can no longer read `base.cfg` and the image no longer builds.
+- [x] `base.cfg`: extends buildout.smartweb's `main` again (2026-12-01),
+  where [#18](https://github.com/IMIO/buildout.smartweb/pull/18) merged its
+  `plone62`.
 - [x] `sources.cfg`: back to `main`/`master`, or the lines dropped once the
   packages are released. Every line names `main` (2026-11-20), the
   collective.upgrade one is gone.
 - [x] `.github/workflows/plone62.yml` and its section in
   `.github/workflows/README.md` deleted (2026-11-25), together with the
   `plone62` branch.
-- [ ] `dev.yml` and `staging.yml`: test the image before tagging it, as
-  `plone62.yml` did (see `59f6bbb`), so a failing image never gets the
-  `:dev` or `:staging` tag. Until then, a push to `main` deploys staging
-  without running the tests.
+- [x] `staging.yml`: tests the image before tagging it, as `plone62.yml`
+  did (2026-12-01), so a failing image never gets the `:staging` tag, is
+  never deployed to staging, and is never promoted to production.
+- [ ] `dev.yml`: the same, once the `dev` branch is on Plone 6.2 (it is still
+  on Plone 6.1.1).
 
 ## What changed in buildout.news
 
@@ -212,6 +228,8 @@ tracing, inactive until `OTEL_EXPORTER_OTLP_ENDPOINT` is set.
 As in buildout.smartweb and buildout.events: `make test`, `tests/`, and the
 `tests.yml` workflow ([Testing](#testing)). Until the merge, `plone62.yml`
 built, tested and tagged the `plone62` image. It was deleted on 2026-11-25.
+Since 2026-12-01, `staging.yml` tests the image before it tags it `:staging`
+and deploys it.
 
 ### Checkouts dropped
 
@@ -237,14 +255,18 @@ collective.behavior.talcondition.
 collective.autopublishing and collective.upgrade: both now come from the
 native releases that buildout.smartweb pins (2.0.0 and 3.0.0).
 
+On 2026-12-01, from `prod.cfg`: imio.omnia.core, imio.omnia.tinymce and
+imio.pyutils, now installed from the native 2.0, 2.0 and 1.3.0 that
+buildout.smartweb pins. A dev instance still checks out imio.pyutils.
+
 ## imio.news.core and imio.news.policy
 
 **Namespaces** `imio`, `imio.news` · **Repositories**
 [IMIO/imio.news.core](https://github.com/IMIO/imio.news.core) and
 [IMIO/imio.news.policy](https://github.com/IMIO/imio.news.policy), branch
 `main` · **Variant**
-[setup.py](https://github.com/IMIO/buildout.smartweb/blob/plone62/docs/native-namespaces-migration.md#the-migration-recipe)
-· **Checked out by** `dev.cfg` ·
+[setup.py](https://github.com/IMIO/buildout.smartweb/blob/main/docs/native-namespaces-migration.md#the-migration-recipe)
+· **Checked out by** `dev.cfg`, and `prod.cfg` for imio.news.core ·
 **Older stacks** (Plone 6.1) stay on 1.2.x and 1.1.x
 
 Migrated by a colleague on 2026-11-18. Each branch is 3 commits ahead of
@@ -264,8 +286,9 @@ imio.news.policy is merged into `main`
 ([#12](https://github.com/IMIO/imio.news.policy/pull/12)) and released as
 **2.0.0** on 2026-11-19 (Python 3.12+, Plone 6.2 only). imio.news.core is
 merged into `main` ([#15](https://github.com/IMIO/imio.news.core/pull/15))
-and released as **2.0.0** on 2026-11-20. `versions.cfg` pins both, so the
-image installs the releases.
+and released as **2.0.0** on 2026-11-20. `versions.cfg` pins both. The image
+installs imio.news.policy 2.0.0; since 2026-11-27 it checks out
+imio.news.core's `main`, to test WEB-4543 on staging before 2.0.1.
 
 ## Testing
 
@@ -282,13 +305,14 @@ There is no Solr in the test stack: imio.news.policy installs collective.solr
 but leaves it inactive. `tests/log_allowlist.txt` lists the log records that
 are expected, and why.
 
-Last run 2026-11-25, with collective.autopublishing and collective.upgrade
-no longer checked out (the image installs their 2.0.0 and 3.0.0): 12 passed
-(the 11 generic checks, no pending upgrade step included, and the News
-test).
+Last run 2026-12-01, on buildout.smartweb's `main`, with imio.omnia.core,
+imio.omnia.tinymce and imio.pyutils no longer checked out (the image
+installs their 2.0, 2.0 and 1.3.0, and checks out only imio.news.core, from
+`main`, and imio.helpers): 12 passed (the 11 generic checks, no pending
+upgrade step included, and the News test).
 
-**On CI**: `tests.yml` runs on each pull request. A push to `main` runs
-`staging.yml`, which builds `:staging` and deploys it to staging, without
-running the tests yet ([What's left](#since-plone62-was-merged-into-main)).
-See
+**On CI**: `tests.yml` runs on each pull request. Each push to `main` runs
+`staging.yml`: it builds the image once as `:{short_sha}`, tests it with
+`tests.yml`, scans it with trivy, and tags it `:staging` only if the tests
+pass; only then does Rundeck deploy it to staging. See
 [the CI/CD workflows](../.github/workflows/README.md#stagingyml--publish-and-deploy-staging-image).

@@ -1,8 +1,8 @@
 1.6.27 (unreleased)
 -------------------
 
-- WEB-4533 : Plone 6.2.3 migration. Extend the Plone 6.2.3 pins and the
-  ``plone62`` branch of buildout.smartweb.
+- WEB-4533 : Plone 6.2.3 migration. Extend the Plone 6.2.3 pins and the pins and
+  sources of buildout.smartweb.
   [boulch]
 
 - Add plone.observability, as in buildout.smartweb: health probes on port
@@ -12,46 +12,34 @@
 
 - WEB-4533 : Add ``make test``: build the production image, boot it with Postgres and
   memcached, and run smoke tests (``IMIO/gha`` ``plone-image-test-notify`` checks plus
-  ``tests/test_news.py``). CI runs them on pull requests. ``plone62.yml`` builds the
-  ``plone62`` image, tests it and only then tags it ``:plone62``. Add the Plone 6.2
+  ``tests/test_news.py``). CI runs them on pull requests, and ``staging.yml`` on each
+  push to ``main``: it tags the image ``:staging`` and deploys it only if they pass, so a
+  failing image is never deployed nor promoted to production. Add the Plone 6.2
   migration guide (``docs/plone62-migration.md``)
   [remdub]
 
-- WEB-4533 : Stop checking out collective.messagesviewlet (its ``plone62`` branch was
-  deleted once merged, so the image no longer built), imio.smartweb.locales (and drop its
-  1.1.51 pin, which overrode buildout.smartweb's), collective.timedevents and imio.gdpr.
-  Use the native 2.0.0 releases that buildout.smartweb pins
-  [remdub]
+- WEB-4533 : Bump packages for PEP 420 native namespaces and drop of ``pkg_resources``.
+  More details for each package in the changelog of its own repository (linked below).
 
-- WEB-4533 : Pin imio.smartweb.common 2.0.0 (native namespace). The image no longer
-  checks it out, and dev checks it out from ``main``: its ``plone62`` branch was deleted
-  once merged
-  [remdub]
+    - `collective.autopublishing 2.0.0 <https://github.com/collective/collective.autopublishing/blob/master/CHANGES.md>`__
+    - `collective.behavior.talcondition 2.0.0 <https://github.com/collective/collective.behavior.talcondition/blob/master/CHANGES.md>`__
+    - `collective.fingerpointing 2.0.0 <https://github.com/collective/collective.fingerpointing/blob/master/CHANGES.rst>`__
+    - `collective.messagesviewlet 2.0.0 <https://github.com/collective/collective.messagesviewlet/blob/master/CHANGES.rst>`__
+    - `collective.privacy 2.0.0 <https://github.com/collective/collective.privacy/blob/master/CHANGES.rst>`__
+    - `collective.timedevents 2.0.0 <https://github.com/collective/collective.timedevents/blob/master/CHANGES.rst>`__
+    - `collective.upgrade 3.0.0 <https://github.com/collective/collective.upgrade/blob/master/CHANGES.rst>`__
+    - `imio.gdpr 2.0.0 <https://github.com/IMIO/imio.gdpr/blob/master/CHANGES.rst>`__
+    - `imio.news.core 2.0.0 <https://github.com/IMIO/imio.news.core/blob/main/CHANGES.rst>`__
+    - `imio.news.policy 2.0.0 <https://github.com/IMIO/imio.news.policy/blob/main/CHANGES.rst>`__
+    - `imio.omnia.core 2.0 <https://github.com/IMIO/imio.omnia.core/blob/master/CHANGES.rst>`__
+    - `imio.omnia.tinymce 2.0 <https://github.com/IMIO/imio.omnia.tinymce/blob/master/CHANGES.rst>`__
+    - `imio.pyutils 1.3.0 <https://github.com/IMIO/imio.pyutils/blob/master/CHANGES.rst>`__
+    - `imio.smartweb.common 2.0.0 <https://github.com/IMIO/imio.smartweb.common/blob/main/CHANGES.rst>`__
+    - `imio.smartweb.locales 2.0.0 <https://github.com/IMIO/imio.smartweb.locales/blob/main/CHANGES.rst>`__
 
-- WEB-4533 : Pin imio.news.policy 2.0.0 (native namespace). The image no longer checks it
-  out, and dev checks it out from ``main``: its ``plone62`` branch was deleted once merged
-  [boulch]
-
-- WEB-4533 : Stop checking out collective.fingerpointing and collective.privacy. Use the
-  native 2.0.0 releases that buildout.smartweb pins
-  [boulch]
-
-- WEB-4533 : Pin imio.news.core 2.0.0 (native namespace). The image no longer checks it
-  out, and dev checks it out from ``main``
-  [boulch]
-
-- WEB-4533 : Stop checking out collective.behavior.talcondition. Use the native 2.0.0
-  release that buildout.smartweb pins. Check out collective.upgrade from ``master``
-  (buildout.smartweb's branch, where #20 is merged) instead of ``plone61``
-  [remdub]
-
-- WEB-4533 : Stop checking out collective.autopublishing and collective.upgrade. Use the
-  native 2.0.0 and 3.0.0 releases that buildout.smartweb pins
-  [remdub]
-
-- WEB-4533 : Remove ``plone62.yml``: ``plone62`` is merged into ``main`` (#8). Update the
-  migration guide and the CI/CD workflows README
-  [remdub]
+  The other packages come with the pins of buildout.smartweb: see its
+  `changelog <https://github.com/IMIO/buildout.smartweb/blob/main/CHANGES.rst>`__.
+  [boulch, remdub]
 
 
 1.6.26 (2026-11-12)
