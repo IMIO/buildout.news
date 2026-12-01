@@ -47,7 +47,11 @@ ENV PIP=26.3 \
   ZEO_HOST=db \
   ZEO_PORT=8100 \
   HOSTNAME_HOST=local \
-  PROJECT_ID=smartweb
+  PROJECT_ID=smartweb \
+  OTEL_SERVICE_NAME=news \
+  OTEL_PYTHON_WSGI_EXCLUDED_URLS='^/ok$,[+]{2}(webresource|resource|plone|theme)[+]{2}' \
+  OTEL_TRACES_SAMPLER=parentbased_traceidratio \
+  OTEL_TRACES_SAMPLER_ARG=0.1
 
 VOLUME /data/blobstorage
 WORKDIR /plone
