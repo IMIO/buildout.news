@@ -1,7 +1,12 @@
 1.7.2 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- imio.news.core 2.1.1
+
+    - WEB-4539 : ODWB (security) : ``@odwb`` and ``@odwb_entities`` now require
+      ``cmf.ManagePortal`` (was ``zope2.View``): an anonymous GET no longer pushes
+      the whole site to ODWB.
+      [boulch]
 
 
 1.7.1 (2026-12-03)
