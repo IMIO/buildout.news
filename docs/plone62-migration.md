@@ -314,5 +314,5 @@ upgrade step included, and the News test).
 **On CI**: `tests.yml` runs on each pull request. Each push to `main` runs
 `staging.yml`: it builds the image once as `:{short_sha}`, tests it with
 `tests.yml`, scans it with trivy, and tags it `:staging` only if the tests
-pass; only then does Rundeck deploy it to staging. See
+pass; only then does ArgoCD deploy it to staging. See
 [the CI/CD workflows](../.github/workflows/README.md#stagingyml--publish-and-deploy-staging-image).
